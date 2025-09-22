@@ -8,12 +8,12 @@ namespace PIS_3_semestr_1_pr
 {
     internal class Buisness
     {
-        public string name {  get; set; }
-        public int countEmployers {  get; set; }
+        public string Name {  get; set; }
+        public int CountEmployers {  get; set; }
 
         public override string ToString()
         {
-            return $"Название компании: {name}, Количество сотрудников: {countEmployers}";
+            return $"Название компании: {Name}, Количество сотрудников: {CountEmployers}";
         }
     }
 }

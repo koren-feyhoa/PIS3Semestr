@@ -9,52 +9,67 @@ namespace PIS_3_semestr_1_pr
 {
     class Program
     {
-
-        public static Income ParseString(string str)
+        private static string[] DeliteNameOfObject(int countWords, string[] strings)
         {
-            string[] parts = str.Split();
-            
-            var info = new Income();
-            info.date = DateTime.ParseExact(parts[0], "yyyy.MM.dd", CultureInfo.InvariantCulture);
-
-            int indexNow = 1;
-            string source = "";
-            if (parts[indexNow].StartsWith("\""))
+            string[] workStrings = new string[strings.Length - countWords];
+            for (int i = 0; i < workStrings.Length; i++)
             {
-               source += parts[indexNow];
-               indexNow++;
-               while (indexNow < parts.Length && !parts[indexNow].EndsWith("\""))
-               {
-                  source += " " + parts[indexNow];
-                  indexNow++;
-               }
-               if (indexNow < parts.Length && parts[indexNow].EndsWith("\""))
-                  {
-                     source += " " + parts[indexNow];
-                     indexNow++;
-               }
+                workStrings[i] = strings[countWords];
+                countWords++;
             }
-                
-            info.source = source.Trim('"');
+            return workStrings;
+        }
+        private static string ParseInformation(string str)
+        {
+            string[] workString = str.Split();
 
+
+            if (workString[0].Trim() == "Компания:")
+                return ParseBuisness(DeliteNameOfObject(1, workString)).ToString();
+
+            else if (workString[0].Trim() == "Типизированные" && workString[1] == "доходы:")
+                return ParseTypedIncome(DeliteNameOfObject(2, workString)).ToString();
+
+            else
+                return ParseIncome(DeliteNameOfObject(1, workString)).ToString();
+        }
+        private static Income ParseIncome(string[] parts)
+        {
+            int indexNow = 0;
+
+            var info = new Income();
+            info.date = DateTime.ParseExact(parts[indexNow], "yyyy.MM.dd", CultureInfo.InvariantCulture);
+
+            indexNow++;
+            string source = "";
+
+            while (!parts[indexNow].EndsWith("\""))
+            {
+                source += parts[indexNow] + " ";
+                indexNow++;
+            }
+            info.source = source.Trim('"');
+            source += " " + parts[indexNow];
+            indexNow++;
             info.amount = int.Parse(parts[indexNow]);
+
 
             return info;
         }
-        public static Buisness ParseForBuisness(string str)
+        private static Buisness ParseBuisness(string[] parts)
         {
-            var parts= str.Split();
             var info = new Buisness();
             int indexNow = 0;
             string source = "";
             while (!parts[indexNow].EndsWith("\""))
-            { 
-                source += parts[indexNow]+ " ";
+            {
+                source += parts[indexNow] + " ";
                 indexNow++;
             }
             source += " " + parts[indexNow];
-            info.name = source.Trim('"');
-            info.countEmployers= int.Parse(parts[indexNow+1]);
+            info.Name = source.Trim('"');
+            indexNow++;
+            info.CountEmployers = int.Parse(parts[indexNow]);
             return info;
         }
         public static Buisness MaxCountEmployers(Buisness[] buisnesses)
@@ -63,9 +78,9 @@ namespace PIS_3_semestr_1_pr
             buisnessMax = buisnesses[0];
             foreach (var buisness in buisnesses)
             {
-                if (buisness.countEmployers > buisnessMax.countEmployers)
+                if (buisness.CountEmployers > buisnessMax.CountEmployers)
                 {
-                    buisnessMax.countEmployers= buisness.countEmployers;
+                    buisnessMax.CountEmployers= buisness.CountEmployers;
                     buisnessMax = buisness;
                 }
             }
@@ -93,15 +108,54 @@ namespace PIS_3_semestr_1_pr
 
 
         }
+        private static TypedIncome ParseTypedIncome(string[] parts)
+        {
+            var info = new TypedIncome();
+            int indexNow = 0;
 
+
+            string source = "";
+            while (indexNow < parts.Length && !parts[indexNow].EndsWith("\""))
+            {
+                source += parts[indexNow] + " ";
+                indexNow++;
+            }
+            if (indexNow < parts.Length)
+            {
+                source += parts[indexNow];
+                indexNow++;
+            }
+
+            info.Type = source.Trim('"');
+
+
+
+            if (indexNow < parts.Length)
+            {
+                List<string> incomePartsList = new List<string>();
+
+                for (int i = indexNow; i < parts.Length; i++)
+                {
+
+                    incomePartsList.Add(parts[i]);
+                }
+
+                info.Incoming = ParseIncome(incomePartsList.ToArray());
+
+            }
+            return info;
+        }
 
         static void Main(string[] args)
         {
-            string someString = $"2025.06.12 \"Министерство Образования\" 2000";
-            Console.WriteLine(ParseString(someString));
-            string buisnesString = "\"Министерство Образования\" 150";
-            Console.WriteLine(ParseForBuisness(buisnesString));
+            string someString = "Доход: 2025.06.12 \"Министерство Образования\" 2000 " +
+                "Компания: \"Министерство Образования\" 150 " +
+                "Типизированные доходы: \"Постоянный\" 2025.09.18 \"Хогвартс\" 15000 ";
 
+            string[] strings = Validation(someString);
+            foreach (var str in strings)
+                if (str != null)
+                    Console.WriteLine(ParseInformation(str));
 
             Console.ReadKey();
         }
