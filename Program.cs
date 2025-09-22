@@ -71,6 +71,28 @@ namespace PIS_3_semestr_1_pr
             }
             return buisnessMax;
         }
+        private static string[] Validation(string str)
+        {
+            string[] strings = new string[str.Split(':').Length];
+            string[] words = str.Split();
+
+            int index = 0;
+            for (int i = 0; i < words.Length; i++)
+            {
+                if (strings[index] == null)
+                    strings[index] = "";
+
+                if (((words[i].EndsWith(":") && (words[i] != "доходы:")) || words[i] == "Типизированные"))
+                {
+                    index++;
+                }
+                strings[index] += words[i] + " ";
+            }
+
+            return strings.Where(s => !string.IsNullOrEmpty(s)).ToArray();
+
+
+        }
 
 
         static void Main(string[] args)
