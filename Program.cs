@@ -43,16 +43,22 @@ namespace PIS_3_semestr_1_pr
             indexNow++;
             string source = "";
 
-            while (!parts[indexNow].EndsWith("\""))
+            while (indexNow<parts.Length&&!parts[indexNow].EndsWith("\""))
             {
                 source += parts[indexNow] + " ";
                 indexNow++;
             }
+            if (indexNow < parts.Length)
+            {
+                source += parts[indexNow];
+                indexNow++;
+            }
             info.source = source.Trim('"');
-            source += " " + parts[indexNow];
-            indexNow++;
             info.amount = int.Parse(parts[indexNow]);
-
+            indexNow++;
+            if(parts[indexNow]=="true")
+                info.isLegally = true;
+            else info.isLegally = false;
 
             return info;
         }
@@ -148,9 +154,9 @@ namespace PIS_3_semestr_1_pr
 
         static void Main(string[] args)
         {
-            string someString = "Доход: 2025.06.12 \"Министерство Образования\" 2000 " +
+            string someString = "Доход: 2025.06.12 \"Министерство Образования\" 2000 true " +
                 "Компания: \"Министерство Образования\" 150 " +
-                "Типизированные доходы: \"Постоянный\" 2025.09.18 \"Хогвартс\" 15000 ";
+                "Типизированные доходы: \"Постоянный\" 2025.09.18 \"Хогвартс\" 15000 false ";
 
             string[] strings = Validation(someString);
             foreach (var str in strings)
