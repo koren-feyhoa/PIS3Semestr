@@ -43,15 +43,21 @@ namespace PIS_3_semestr_1_pr
             indexNow++;
             string source = "";
 
-            while (!parts[indexNow].EndsWith("\""))
+            while (!parts[indexNow].EndsWith("\"")&& indexNow < parts.Length)
             {
                 source += parts[indexNow] + " ";
                 indexNow++;
             }
+            if (indexNow < parts.Length)
+            {
+                source += parts[indexNow];
+                indexNow++;
+            }
             info.source = source.Trim('"');
-            source += " " + parts[indexNow];
-            indexNow++;
-            info.amount = int.Parse(parts[indexNow]);
+            if (indexNow < parts.Length)
+            {
+                info.amount = int.Parse(parts[indexNow]);
+            }
 
 
             return info;
@@ -61,15 +67,21 @@ namespace PIS_3_semestr_1_pr
             var info = new Buisness();
             int indexNow = 0;
             string source = "";
-            while (!parts[indexNow].EndsWith("\""))
+            while (indexNow < parts.Length && !parts[indexNow].EndsWith("\""))
             {
                 source += parts[indexNow] + " ";
                 indexNow++;
             }
-            source += " " + parts[indexNow];
+            if (indexNow < parts.Length)
+            {
+                source += parts[indexNow];
+                indexNow++;
+            }
             info.Name = source.Trim('"');
-            indexNow++;
-            info.CountEmployers = int.Parse(parts[indexNow]);
+            if (indexNow < parts.Length)
+            {
+                info.CountEmployers = int.Parse(parts[indexNow]);
+            }
             return info;
         }
         public static Buisness MaxCountEmployers(Buisness[] buisnesses)
@@ -148,7 +160,7 @@ namespace PIS_3_semestr_1_pr
 
         static void Main(string[] args)
         {
-            string someString = "Доход: 2025.06.12 \"Министерство Образования\" 2000 " +
+            /*string someString = "Доход: 2025.06.12 \"Министерство Образования\" 2000 " +
                 "Компания: \"Министерство Образования\" 150 " +
                 "Типизированные доходы: \"Постоянный\" 2025.09.18 \"Хогвартс\" 15000 ";
 
@@ -156,6 +168,63 @@ namespace PIS_3_semestr_1_pr
             foreach (var str in strings)
                 if (str != null)
                     Console.WriteLine(ParseInformation(str));
+            */
+            string inputString = "";
+            string inputInformation = "";
+            while (inputString!="0")
+            {
+                Console.WriteLine("1. Добавить доходы\n" +
+                    "2. Добавить типизированные доходы\n" +
+                    "3. Добавить компанию\n" +
+                    "4. Вывести все доходы, типизированные доходы, компании\n" +
+                    "5. Выход\n");
+                inputString = Console.ReadLine();
+                
+                switch (inputString)
+                {
+                    case "1":
+                        inputInformation = inputInformation + "Доход: " ;
+                        Console.WriteLine("Введите дату в виде \"гггг.мм.дд\": ");
+                        inputInformation +=Console.ReadLine()+" ";              
+                        Console.WriteLine("Введите источник дохода: ");
+                        inputInformation += "\""+Console.ReadLine()+"\" ";
+                        Console.WriteLine("Введите сумму: ");
+                        inputInformation += Console.ReadLine() + " ";
+                        break;
+                    case "2":
+                        inputInformation = inputInformation + "Типизированные доходы: ";
+                        Console.WriteLine("Введите тип дохода: ");
+                        inputInformation += "\"" +Console.ReadLine()+ "\" ";
+                        Console.WriteLine("Введите дату в виде \"гггг.мм.дд\":");
+                        inputInformation += Console.ReadLine() + " ";
+                        Console.WriteLine("Введите источник дохода: ");
+                        inputInformation += "\""+Console.ReadLine() + "\" ";
+                        Console.WriteLine("Введите сумму: ");
+                        inputInformation += Console.ReadLine() + " ";
+                        break;
+                    case "3":
+                        inputInformation = inputInformation + "Компания: ";
+                        Console.WriteLine("Введите название компании: ");
+                        inputInformation += "\"" + Console.ReadLine() + "\" ";
+                        Console.WriteLine("Введите количетсво сотрудников:");
+                        inputInformation += Console.ReadLine() + " ";
+                       
+                        break;
+                    case "4":
+                        string[] newArrayStrings = Validation(inputInformation);
+                        foreach( string newString in newArrayStrings)
+                            if (newString != null)
+                                Console.WriteLine(ParseInformation(newString));
+                        break;
+                    case "5":
+                        inputString = "0";
+                        break;
+                    default:
+                        Console.WriteLine("Ошибка. Попробуйте ввести значение от 1 до 5");
+                        break;
+
+                    }
+            }
 
             Console.ReadKey();
         }
