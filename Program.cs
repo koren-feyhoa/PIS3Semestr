@@ -59,6 +59,11 @@ namespace PIS_3_semestr_1_pr
                 info.amount = int.Parse(parts[indexNow]);
             }
 
+            
+            indexNow++;
+            if(parts[indexNow]=="true")
+                info.isLegally = true;
+            else info.isLegally = false;
 
             return info;
         }
