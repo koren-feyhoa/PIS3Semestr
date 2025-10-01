@@ -43,6 +43,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="BaseClass.cs" />
     <Compile Include="Buisness.cs" />
     <Compile Include="Income.cs" />
     <Compile Include="Program.cs" />
