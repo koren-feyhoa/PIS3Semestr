@@ -1,9 +1,11 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.13.35818.85 d17.13
+VisualStudioVersion = 17.13.35818.85
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PIS 3 semestr 1 pr", "PIS 3 semestr 1 pr.csproj", "{25C39C58-A299-46E4-A5A5-2CE7241F55BA}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PIS", "PIS.csproj", "{25C39C58-A299-46E4-A5A5-2CE7241F55BA}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PIS.Test", "..\PIS.Test\PIS.Test.csproj", "{C3C6DDCC-F16D-4721-B5AC-48DDB5B34CDA}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -15,6 +17,10 @@ Global
 		{25C39C58-A299-46E4-A5A5-2CE7241F55BA}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{25C39C58-A299-46E4-A5A5-2CE7241F55BA}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{25C39C58-A299-46E4-A5A5-2CE7241F55BA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C3C6DDCC-F16D-4721-B5AC-48DDB5B34CDA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C3C6DDCC-F16D-4721-B5AC-48DDB5B34CDA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C3C6DDCC-F16D-4721-B5AC-48DDB5B34CDA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C3C6DDCC-F16D-4721-B5AC-48DDB5B34CDA}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

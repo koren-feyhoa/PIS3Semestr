@@ -32,18 +32,25 @@ namespace PIS_3_semestr_1_pr
                 indexNow++;
             }
             Type = source;
+            
             if (indexNow < parts.Length)
             {
-                List<string> incomePartsList = new List<string>();
-
+                string infoForIncome = "";
                 for (int i = indexNow; i < parts.Length; i++)
                 {
-
-                    incomePartsList.Add(parts[i]);
+                    infoForIncome += parts[i] + " ";
                 }
-
-
+                if (infoForIncome.Trim().StartsWith("Доход:"))
+                {
+                    Income income = new Income();
+                    Incoming = (Income)income.ReadStrObj(infoForIncome.Trim());
+                }
+                else
+                {
+                    Console.WriteLine($"Ошибка: ожидался объект Income, получено: {infoForIncome}");
+                }
             }
+            
             return this;
         }
     }

@@ -6,21 +6,22 @@ using System.Threading.Tasks;
 
 namespace PIS_3_semestr_1_pr
 {
-    internal class BaseClass
+    public class BaseClass
     {
         public virtual BaseClass ReadStrObj(string str)
         {
-            BaseClass obj = null;
             string[] words = str.Split();
+            BaseClass obj = null;
             if (words[0].Trim() == "Компания:")
                 obj = new Buisness();
-            else if (words[1].Trim() == "Типизированные" && words[1] == "доходы:")
+            else if (words[0].Trim() == "Типизированные" && words[1].Trim() == "доходы:")
                 obj = new TypedIncome();
-            else
+            else if (words[0].Trim() == "Доход:")
                 obj = new Income();
             obj.ReadStrObj(str);
             return obj;
             
         }
+        
     }
 }

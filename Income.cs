@@ -1,10 +1,5 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Globalization;
-using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace PIS_3_semestr_1_pr
 {
@@ -13,11 +8,9 @@ namespace PIS_3_semestr_1_pr
         public DateTime date { get; set; }
         public string Source { get;set;  }
         public int amount { get;set; }
-
-        public bool isLegally {  get; set; }
         public override string ToString()
         { 
-            return $"Дата:{date.ToShortDateString()} источник:{Source} сумма:{amount} законно:{isLegally}";
+            return $"Дата:{date.ToShortDateString()} источник:{Source} сумма:{amount}";
         }
         public override BaseClass ReadStrObj(string str)
         {
@@ -42,9 +35,7 @@ namespace PIS_3_semestr_1_pr
                 amount = int.Parse(parts[indexNow]);
             }
             indexNow++;
-            if (parts[indexNow] == "true")
-                isLegally = true;
-            else isLegally = false;
+            
             return this;
 
         }
